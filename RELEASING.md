@@ -40,5 +40,5 @@ then publishes. A published version cannot be replaced; fix forward with the nex
 ## Figma plugin
 
 The Figma plugin is published by hand from Figma Desktop through its Publish flow, after `npm run build`
-(it uploads `packages/figma-plugin/dist/code.js` and `ui.html`). Figma assigns the plugin id on first publish:
-put it into `packages/figma-plugin/manifest.json`.
+(it uploads `packages/figma-plugin/dist/code.js` and `ui.html`). The plugin id in
+`packages/figma-plugin/manifest.json` was assigned by Figma; keep it, it links new versions to the published plugin.

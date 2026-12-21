@@ -11,7 +11,7 @@ npm run typecheck
 
 Figma Desktop → Plugins → Development → Import plugin from manifest… → `manifest.json`.
 
-Before publishing to the Figma Community: Figma assigns the plugin `id` when the plugin is created in its
-publishing flow; put that id into `manifest.json`.
+The plugin `id` in `manifest.json` (`1716830350123693410`) was assigned by Figma. Keep it: it links new versions
+to the published plugin.
 
 Listing icon (128×128) for the Community page: `assets/icon-128.png`; source: `../../assets/icon.svg`.
