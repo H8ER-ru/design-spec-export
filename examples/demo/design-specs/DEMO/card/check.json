@@ -1,0 +1,14 @@
+{
+  "$schema": "../../../../../packages/spec-schema/check.schema.json",
+  "url": "/index.html",
+  "selector": ".card",
+  "device": "desktop",
+  "viewport": {
+    "width": 440,
+    "height": 400
+  },
+  "map": {
+    "Card": ".card",
+    "Button": ".btn"
+  }
+}

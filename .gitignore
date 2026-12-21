@@ -1,0 +1,4 @@
+node_modules/
+dist/
+design-specs/**/.check/
+.DS_Store

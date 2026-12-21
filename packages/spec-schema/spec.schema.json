@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/H8ER-ru/figma-spec-check/main/packages/spec-schema/spec.schema.json",
+  "title": "figma-spec-check spec.json",
+  "description": "A Figma frame serialized by the Design Spec Export plugin.",
+  "type": "object",
+  "required": ["meta", "root"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["name", "nodeId", "page", "exportedAt", "scale"],
+      "properties": {
+        "name": { "type": "string" },
+        "nodeId": { "type": "string" },
+        "fileKey": { "type": "string" },
+        "link": { "type": "string" },
+        "page": { "type": "string" },
+        "url": { "type": "string" },
+        "exportedAt": { "type": "string" },
+        "scale": { "type": "number" }
+      }
+    },
+    "root": { "$ref": "#/definitions/node" }
+  },
+  "definitions": {
+    "box4": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "paint": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "opacity": { "type": "number" },
+        "color": { "type": "string", "pattern": "^#[0-9a-f]{6}$" },
+        "token": { "type": "string" },
+        "stops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": { "color": { "type": "string" }, "a": { "type": "number" }, "pos": { "type": "number" } }
+          }
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "required": ["chars", "fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing"],
+      "properties": {
+        "chars": { "type": "number" },
+        "fontFamily": { "type": "string" },
+        "fontStyle": { "type": "string" },
+        "fontWeight": { "type": "number" },
+        "fontSize": { "type": "number" },
+        "lineHeight": { "anyOf": [{ "type": "number" }, { "const": "auto" }] },
+        "letterSpacing": { "type": "number" },
+        "color": { "type": "string" },
+        "colorOpacity": { "type": "number" },
+        "colorToken": { "type": "string" },
+        "textCase": { "type": "string" },
+        "decoration": { "type": "string" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number" },
+        "h": { "type": "number" },
+        "opacity": { "type": "number" },
+        "layout": {
+          "type": "object",
+          "required": ["mode", "padding", "gap"],
+          "properties": {
+            "mode": { "type": "string" },
+            "padding": { "$ref": "#/definitions/box4" },
+            "gap": { "type": "number" },
+            "primaryAlign": { "type": "string" },
+            "counterAlign": { "type": "string" },
+            "wrap": { "type": "boolean" },
+            "counterGap": { "type": "number" }
+          }
+        },
+        "sizing": { "type": "array", "items": { "type": "string" }, "minItems": 2, "maxItems": 2 },
+        "radius": { "anyOf": [{ "type": "number" }, { "$ref": "#/definitions/box4" }] },
+        "fills": { "type": "array", "items": { "$ref": "#/definitions/paint" } },
+        "stroke": {
+          "type": "object",
+          "required": ["paints", "weight", "align"],
+          "properties": {
+            "paints": { "type": "array", "items": { "$ref": "#/definitions/paint" } },
+            "weight": { "anyOf": [{ "type": "number" }, { "$ref": "#/definitions/box4" }] },
+            "align": { "enum": ["INSIDE", "OUTSIDE", "CENTER"] }
+          }
+        },
+        "effects": { "type": "array", "items": { "type": "object", "required": ["type"] } },
+        "component": { "type": "string" },
+        "children": { "type": "array", "items": { "$ref": "#/definitions/node" } },
+        "text": { "type": "string" },
+        "align": { "type": "string" },
+        "autoResize": { "type": "string" },
+        "style": { "$ref": "#/definitions/textStyle" },
+        "styles": { "type": "array", "items": { "$ref": "#/definitions/textStyle" } }
+      }
+    }
+  }
+}

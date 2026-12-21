@@ -1,0 +1,153 @@
+<style>
+    body {
+        font: 12px/1.4 Inter, system-ui, sans-serif;
+        margin: 0;
+        padding: 12px;
+        color: var(--figma-color-text);
+        background: var(--figma-color-bg);
+    }
+    label { display: block; margin-bottom: 4px; color: var(--figma-color-text-secondary); }
+    input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid var(--figma-color-border);
+        border-radius: 4px;
+        background: var(--figma-color-bg);
+        color: var(--figma-color-text);
+    }
+    button {
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px;
+        border: 0;
+        border-radius: 4px;
+        background: var(--figma-color-bg-brand);
+        color: var(--figma-color-text-onbrand);
+        font-weight: 600;
+        cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .row { display: flex; gap: 6px; align-items: center; margin-top: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #e5484d; flex: none; }
+    .dot.ok { background: #30a46c; }
+    #sel { margin-top: 10px; color: var(--figma-color-text-secondary); }
+    #log { margin-top: 10px; max-height: 110px; overflow: auto; white-space: pre-wrap; }
+</style>
+
+<label for="ticket">Task (folder in design-specs)</label>
+<input id="ticket" placeholder="DEV-12345" />
+<label for="link" style="margin-top: 10px">Frame link (empty: export the selection)</label>
+<input id="link" placeholder="https://www.figma.com/design/…?node-id=12-345" />
+<div class="row"><span id="dot" class="dot"></span><span id="srv">Looking for the receiver…</span></div>
+<div id="sel">Nothing selected</div>
+<button id="go" disabled>Export</button>
+<div id="log"></div>
+
+<script>
+    const RECEIVER = 'http://localhost:4545';
+    const $ = (id) => document.getElementById(id);
+    let receiverOk = false;
+    let selCount = 0;
+
+    const log = (text) => {
+        $('log').textContent = text + '\n' + $('log').textContent;
+    };
+    const refresh = () => {
+        const link = $('link').value.trim();
+        const linkOk = /[?&]node-id=/.test(link);
+        $('go').disabled = !(linkOk || (!link && selCount)) || !/^[A-Za-z0-9_-]+$/.test($('ticket').value.trim());
+        $('go').textContent = linkOk ? 'Export by link' : 'Export selection';
+    };
+
+    async function ping() {
+        try {
+            const r = await fetch(RECEIVER + '/ping');
+            receiverOk = r.ok;
+        } catch (e) {
+            receiverOk = false;
+        }
+        $('dot').classList.toggle('ok', receiverOk);
+        $('srv').textContent = receiverOk
+            ? 'Receiver is running: files go to your project'
+            : 'Receiver is off (npx figma-spec-check receive): files will be downloaded';
+    }
+
+    function toBase64(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+            bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return btoa(bin);
+    }
+
+    function download(name, blob) {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+    }
+
+    async function save(item) {
+        if (receiverOk) {
+            const r = await fetch(RECEIVER + '/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    ticket: item.ticket,
+                    slug: item.slug,
+                    spec: item.spec,
+                    png: toBase64(item.png),
+                }),
+            });
+            const res = await r.json();
+            if (!r.ok) throw new Error(res.error || r.statusText);
+            log('✓ ' + res.dir);
+            return;
+        }
+        const prefix = item.ticket + '__' + item.slug + '__';
+        download(prefix + 'spec.json', new Blob([JSON.stringify(item.spec, null, 2)], { type: 'application/json' }));
+        download(prefix + 'reference@2x.png', new Blob([item.png], { type: 'image/png' }));
+        log('↓ ' + prefix + '* (move to design-specs/' + item.ticket + '/' + item.slug + '/)');
+    }
+
+    $('ticket').addEventListener('input', refresh);
+    $('link').addEventListener('input', refresh);
+    $('go').addEventListener('click', async () => {
+        $('go').disabled = true;
+        await ping();
+        const link = $('link').value.trim();
+        parent.postMessage({ pluginMessage: { type: 'export', ticket: $('ticket').value.trim(), link } }, '*');
+    });
+
+    window.onmessage = async (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+        if (msg.type === 'init') {
+            $('ticket').value = msg.ticket;
+            refresh();
+        } else if (msg.type === 'selection') {
+            selCount = msg.count;
+            $('sel').textContent = msg.count ? 'Selected: ' + msg.names.join(', ') : 'Nothing selected';
+            refresh();
+        } else if (msg.type === 'item') {
+            try {
+                await save(msg);
+            } catch (e) {
+                log('✗ ' + msg.name + ': ' + e.message);
+            }
+        } else if (msg.type === 'error') {
+            log('✗ ' + msg.message);
+            refresh();
+        } else if (msg.type === 'done') {
+            log('Done: ' + msg.count);
+            refresh();
+        }
+    };
+
+    ping();
+    setInterval(ping, 5000);
+    parent.postMessage({ pluginMessage: { type: 'init' } }, '*');
+</script>

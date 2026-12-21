@@ -1,0 +1,13 @@
+{
+  "name": "Design Spec Export",
+  "id": "figma-spec-check",
+  "api": "1.0.0",
+  "main": "dist/code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["http://localhost:4545"],
+    "reasoning": "Sends the exported frame to the local receiver (`npx figma-spec-check receive`) on the user's own machine, which writes it into their project. Nothing leaves the computer."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://raw.githubusercontent.com/H8ER-ru/figma-spec-check/main/packages/spec-schema/check.schema.json",
+  "title": "figma-spec-check check.json",
+  "description": "How to compare one exported Figma frame with a page.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "url": {
+      "type": ["string", "null"],
+      "description": "Path relative to the base URL (--base-url, DESIGN_BASE_URL, default http://localhost:3000) or a full URL."
+    },
+    "selector": {
+      "type": ["string", "null"],
+      "description": "CSS selector of the element that matches the frame. null: the page from the top."
+    },
+    "device": { "enum": ["mobile", "desktop"] },
+    "viewport": {
+      "type": "object",
+      "properties": { "width": { "type": "number" }, "height": { "type": "number" } },
+      "additionalProperties": false
+    },
+    "waitFor": { "type": "string", "description": "Wait for this selector before the screenshot." },
+    "hide": { "type": "array", "items": { "type": "string" }, "description": "Selectors to hide (visibility: hidden)." },
+    "ignore": { "type": "array", "items": { "type": "string" }, "description": "Layer names or ids that are not compared." },
+    "crop": {
+      "type": "object",
+      "properties": { "top": { "type": "number" }, "bottom": { "type": "number" } },
+      "additionalProperties": false,
+      "description": "Cut from the reference, px (an iOS status bar and so on)."
+    },
+    "map": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "Layer name or id -> CSS selector inside `selector`."
+    },
+    "threshold": { "type": "number", "minimum": 0, "maximum": 1, "description": "Allowed share of differing pixels." },
+    "tolerance": {
+      "type": "object",
+      "properties": {
+        "px": { "type": "number", "description": "Sizes, paddings, gaps, radii." },
+        "pos": { "type": "number", "description": "Positions." },
+        "color": { "type": "number", "description": "Max channel difference, 0..255." }
+      },
+      "additionalProperties": false
+    },
+    "storageState": { "type": "string", "description": "Playwright storage state for pages behind auth, relative to the working directory." }
+  },
+  "additionalProperties": false
+}

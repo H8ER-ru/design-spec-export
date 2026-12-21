@@ -1,0 +1,8 @@
+{
+  "name": "@figma-spec-check/schema",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Types and JSON Schemas for spec.json and check.json",
+  "types": "index.d.ts",
+  "license": "MIT"
+}

@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "name": "Card",
+    "nodeId": "1:2",
+    "fileKey": "DEMOFILEKEY",
+    "page": "Demo",
+    "url": "https://www.figma.com/design/DEMOFILEKEY/?node-id=1-2",
+    "exportedAt": "2026-12-21T00:00:00.000Z",
+    "scale": 2
+  },
+  "root": {
+    "id": "1:2",
+    "name": "Card",
+    "type": "FRAME",
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 172,
+    "layout": { "mode": "VERTICAL", "padding": [24, 24, 24, 24], "gap": 12, "primaryAlign": "MIN", "counterAlign": "MIN" },
+    "sizing": ["FIXED", "HUG"],
+    "radius": 16,
+    "fills": [{ "type": "SOLID", "color": "#ffffff", "token": "color/surface" }],
+    "effects": [{ "type": "DROP_SHADOW", "color": "#18181b", "a": 0.08, "x": 0, "y": 4, "blur": 16, "spread": 0 }],
+    "children": [
+      {
+        "id": "1:3",
+        "name": "Title",
+        "type": "TEXT",
+        "x": 24,
+        "y": 24,
+        "w": 312,
+        "h": 32,
+        "sizing": ["FILL", "HUG"],
+        "text": "Pro plan",
+        "align": "LEFT",
+        "autoResize": "HEIGHT",
+        "style": { "chars": 8, "fontFamily": "Inter", "fontStyle": "Semi Bold", "fontWeight": 600, "fontSize": 24, "lineHeight": 32, "letterSpacing": 0, "color": "#18181b", "colorToken": "color/text/primary" }
+      },
+      {
+        "id": "1:4",
+        "name": "Description",
+        "type": "TEXT",
+        "x": 24,
+        "y": 68,
+        "w": 312,
+        "h": 24,
+        "sizing": ["FILL", "HUG"],
+        "text": "Everything you need to ship faster.",
+        "align": "LEFT",
+        "autoResize": "HEIGHT",
+        "style": { "chars": 35, "fontFamily": "Inter", "fontStyle": "Regular", "fontWeight": 400, "fontSize": 16, "lineHeight": 24, "letterSpacing": 0, "color": "#52525b", "colorToken": "color/text/secondary" }
+      },
+      {
+        "id": "1:5",
+        "name": "Button",
+        "type": "INSTANCE",
+        "component": "Button / Primary",
+        "x": 24,
+        "y": 104,
+        "w": 312,
+        "h": 44,
+        "layout": { "mode": "HORIZONTAL", "padding": [10, 20, 10, 20], "gap": 0, "primaryAlign": "CENTER", "counterAlign": "CENTER" },
+        "sizing": ["FILL", "FIXED"],
+        "radius": 10,
+        "fills": [{ "type": "SOLID", "color": "#2563eb", "token": "color/accent" }],
+        "children": [
+          {
+            "id": "1:6",
+            "name": "Label",
+            "type": "TEXT",
+            "x": 124,
+            "y": 114,
+            "w": 112,
+            "h": 24,
+            "sizing": ["HUG", "HUG"],
+            "text": "Get started",
+            "align": "CENTER",
+            "autoResize": "HEIGHT",
+            "style": { "chars": 11, "fontFamily": "Inter", "fontStyle": "Semi Bold", "fontWeight": 600, "fontSize": 16, "lineHeight": 24, "letterSpacing": 0, "color": "#ffffff" }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "figma-spec-check",
+  "owner": {
+    "name": "Nikita Veras",
+    "url": "https://github.com/H8ER-ru"
+  },
+  "description": "Build UI from Figma frames without MCP and verify it against the design",
+  "plugins": [
+    {
+      "name": "figma-spec",
+      "source": "./plugins/figma-spec",
+      "description": "Export Figma frames to spec.json with the Design Spec Export plugin and check your page against them (texts, blocks, pixels)",
+      "version": "0.1.0",
+      "category": "development",
+      "tags": ["figma", "design", "frontend", "visual-regression", "playwright"]
+    }
+  ]
+}
