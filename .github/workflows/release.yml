@@ -1,0 +1,42 @@
+name: Release
+
+# Publishes packages/cli to npm when a tag like v0.1.1 is pushed.
+# Uses npm trusted publishing (OIDC): no NPM_TOKEN secret. Configure it once on npmjs.com:
+# design-spec-export → Settings → Trusted publishing → GitHub Actions,
+# user H8ER-ru, repository design-spec-export, workflow release.yml, environment npm.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      # Trusted publishing needs npm 11.5.1 or later
+      - run: npm install -g npm@^11.5.1
+      - name: Tag matches package version
+        run: |
+          version=$(node -p "require('./packages/cli/package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match packages/cli version $version"
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npm publish -w design-spec-export

@@ -18,7 +18,7 @@ npm test            # CLI unit tests
 npm run e2e         # CLI against examples/demo
 ```
 
-CI runs the same commands plus `claude plugin validate .`.
+CI runs the same commands plus `claude plugin validate .`. Releases: [RELEASING.md](RELEASING.md).
 
 ## Where things are
 

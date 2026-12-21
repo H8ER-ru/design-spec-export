@@ -160,7 +160,7 @@ npm run e2e          # CLI against examples/demo
 
 Run the CLI from source: `node packages/cli/bin/design-spec-export.mjs <command>`.
 Try the Claude Code plugin locally: `claude --plugin-dir ./plugins/design-spec`.
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md); releases: [RELEASING.md](RELEASING.md).
 
 ## License
 
