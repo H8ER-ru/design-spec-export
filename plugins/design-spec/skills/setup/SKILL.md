@@ -10,8 +10,7 @@ disable-model-invocation: true
    `design-specs/**/.check/` to `.gitignore`. (Rules for other agents: `--cursor`, `--agents-md`; not needed in Claude Code.)
 2. Run `npx playwright install chromium` (one-time browser download, about 100 MB): ask the user first.
 3. Tell the user how to install the Figma plugin:
-   - From the Figma Community: search for "Design Spec Export" and run it (once it is published).
-   - Or from source: clone https://github.com/H8ER-ru/design-spec-export, run `npm install && npm run build`,
+   - It is not in the Figma Community yet, so install it from source: clone https://github.com/H8ER-ru/design-spec-export, run `npm install && npm run build`,
      then in Figma Desktop: Plugins → Development → Import plugin from manifest… →
      `packages/figma-plugin/manifest.json`.
 4. Ask which URL the dev server runs on. If it is not `http://localhost:3000`, suggest `DESIGN_BASE_URL`

@@ -14,8 +14,8 @@ Figma ──(плагин Design Spec Export)──► design-specs/<задач�
 страница на localhost ──(npx design-spec-export check)──────────────┴──► отчёт + .check/compare.png
 ```
 
-> **Статус: 0.1, до релиза.** npm-пакет и плагин в Figma Community ещё не опубликованы, пока всё ставится
-> из исходников (см. «Разработка» в [README](../../README.md#development)).
+> **Статус: 0.1, ранняя версия.** CLI опубликован в npm ([`design-spec-export`](https://www.npmjs.com/package/design-spec-export)).
+> Плагина в Figma Community пока нет, он ставится из исходников (ниже).
 
 ## Установка
 
@@ -37,8 +37,14 @@ npx playwright install chromium
 
 `init` создаёт `design-specs/`, добавляет `design-specs/**/.check/` в `.gitignore` и кладёт правило для агента.
 
-**Плагин Figma**: Design Spec Export из Figma Community или из исходников: `npm install && npm run build`, затем
-Figma Desktop → Plugins → Development → Import plugin from manifest… → `packages/figma-plugin/manifest.json`.
+**Плагин Figma** (пока его нет в Figma Community):
+
+```bash
+git clone https://github.com/H8ER-ru/design-spec-export.git
+cd design-spec-export && npm install && npm run build
+```
+
+Затем Figma Desktop → Plugins → Development → Import plugin from manifest… → `packages/figma-plugin/manifest.json`.
 
 ## Выгрузка макета
 

@@ -1,5 +1,9 @@
 # Design Spec Export for Figma
 
+[![npm](https://img.shields.io/npm/v/design-spec-export)](https://www.npmjs.com/package/design-spec-export)
+[![CI](https://github.com/H8ER-ru/design-spec-export/actions/workflows/ci.yml/badge.svg)](https://github.com/H8ER-ru/design-spec-export/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/design-spec-export)](LICENSE)
+
 **Build UI from Figma without MCP, then prove it matches the design.**
 
 A Figma plugin exports a frame to `spec.json` (exact sizes, positions, auto layout paddings and gaps, radii,
@@ -20,8 +24,8 @@ your page on localhost ──(npx design-spec-export check)───────
 
 [Документация на русском](docs/ru/README.md)
 
-> **Status: 0.1, pre-release.** The npm package and the Figma Community plugin are not published yet;
-> until then use them from source (see [Development](#development)).
+> **Status: 0.1, early.** The CLI is on npm ([`design-spec-export`](https://www.npmjs.com/package/design-spec-export)).
+> The Figma plugin is not in the Figma Community yet: install it from source (below).
 
 ## Quick start
 
@@ -44,9 +48,15 @@ npx design-spec-export init --cursor      # or --agents-md, --claude-md
 npx playwright install chromium
 ```
 
-**Figma plugin**: install **Design Spec Export** from the Figma Community, or import
-`packages/figma-plugin/manifest.json` in Figma Desktop (Plugins → Development → Import plugin from manifest…)
-after building it.
+**Figma plugin** (until it is in the Figma Community):
+
+```bash
+git clone https://github.com/H8ER-ru/design-spec-export.git
+cd design-spec-export && npm install && npm run build
+```
+
+Then in Figma Desktop: Plugins → Development → Import plugin from manifest… →
+`packages/figma-plugin/manifest.json`.
 
 ### 2. Export a frame
 
