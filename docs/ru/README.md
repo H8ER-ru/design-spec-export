@@ -1,3 +1,5 @@
+<img src="../../assets/icon.svg" width="96" height="96" alt="">
+
 # Design Spec Export for Figma: вёрстка по Figma и автосверка с макетом
 
 Плагин Figma **Design Spec Export** выгружает фрейм в `spec.json` (точные размеры, позиции, auto layout,

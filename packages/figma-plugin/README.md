@@ -13,3 +13,5 @@ Figma Desktop → Plugins → Development → Import plugin from manifest… →
 
 Before publishing to the Figma Community: Figma assigns the plugin `id` when the plugin is created in its
 publishing flow; put that id into `manifest.json`.
+
+Listing icon (128×128) for the Community page: `assets/icon-128.png`; source: `../../assets/icon.svg`.

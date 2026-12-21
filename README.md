@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="96" height="96" alt="">
+
 # Design Spec Export for Figma
 
 [![npm](https://img.shields.io/npm/v/design-spec-export)](https://www.npmjs.com/package/design-spec-export)
