@@ -7,7 +7,7 @@ import { after, before, test } from 'node:test';
 import { isAllowedHost, isAllowedOrigin, receive } from '../src/receive.mjs';
 import { resolveContext } from '../src/util.mjs';
 
-const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'figma-spec-check-recv-'));
+const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'design-spec-export-recv-'));
 let server;
 let port;
 

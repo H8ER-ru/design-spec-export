@@ -6,7 +6,7 @@ import { c, readJson } from './util.mjs';
 /** The Figma plugin only knows this address (see networkAccess in its manifest.json) */
 export const PORT = 4545;
 export const CHECK_SCHEMA_URL =
-    'https://raw.githubusercontent.com/H8ER-ru/figma-spec-check/main/packages/spec-schema/check.schema.json';
+    'https://raw.githubusercontent.com/H8ER-ru/design-spec-export/main/packages/spec-schema/check.schema.json';
 
 /** Writes one exported frame; returns its folder. Frames with the same name do not overwrite each other. */
 export function saveExport(ctx, { ticket, slug, spec, png }) {

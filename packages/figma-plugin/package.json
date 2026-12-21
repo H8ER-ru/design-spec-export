@@ -1,8 +1,8 @@
 {
-  "name": "@figma-spec-check/figma-plugin",
+  "name": "@design-spec-export/figma-plugin",
   "version": "0.1.0",
   "private": true,
-  "description": "Design Spec Export: Figma plugin that serializes frames to spec.json for figma-spec-check",
+  "description": "Design Spec Export: the plugin part of Design Spec Export for Figma; serializes frames to spec.json",
   "license": "MIT",
   "scripts": {
     "build": "esbuild src/code.ts --bundle --target=es2017 --outfile=dist/code.js",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "devDependencies": {
-    "@figma-spec-check/schema": "0.1.0",
+    "@design-spec-export/schema": "0.1.0",
     "@figma/plugin-typings": "^1.143.0",
     "esbuild": "^0.28.2",
     "typescript": "^5.9.0"

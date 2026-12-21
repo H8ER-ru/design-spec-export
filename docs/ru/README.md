@@ -1,4 +1,4 @@
-# figma-spec-check: вёрстка по Figma и автосверка с макетом
+# Design Spec Export for Figma: вёрстка по Figma и автосверка с макетом
 
 Плагин Figma **Design Spec Export** выгружает фрейм в `spec.json` (точные размеры, позиции, auto layout,
 радиусы, цвета и токены переменных, тени, стили текста) и `reference@2x.png`. CLI открывает вашу страницу
@@ -11,7 +11,7 @@
 ```
 Figma ──(плагин Design Spec Export)──► design-specs/<задача>/<фрейм>/spec.json + reference@2x.png + check.json
                                                                   │
-страница на localhost ──(npx figma-spec-check check)──────────────┴──► отчёт + .check/compare.png
+страница на localhost ──(npx design-spec-export check)──────────────┴──► отчёт + .check/compare.png
 ```
 
 > **Статус: 0.1, до релиза.** npm-пакет и плагин в Figma Community ещё не опубликованы, пока всё ставится
@@ -22,16 +22,16 @@ Figma ──(плагин Design Spec Export)──► design-specs/<задач�
 **Claude Code**
 
 ```
-/plugin marketplace add H8ER-ru/figma-spec-check
-/plugin install figma-spec@figma-spec-check
+/plugin marketplace add H8ER-ru/design-spec-export
+/plugin install design-spec@design-spec-export
 ```
 
-Затем в проекте: `/figma-spec:setup`.
+Затем в проекте: `/design-spec:setup`.
 
 **Cursor, Codex и другие агенты**
 
 ```bash
-npx figma-spec-check init --cursor      # или --agents-md, --claude-md
+npx design-spec-export init --cursor      # или --agents-md, --claude-md
 npx playwright install chromium
 ```
 
@@ -43,7 +43,7 @@ Figma Desktop → Plugins → Development → Import plugin from manifest… →
 ## Выгрузка макета
 
 ```bash
-npx figma-spec-check receive    # приёмник на localhost:4545, держите запущенным
+npx design-spec-export receive    # приёмник на localhost:4545, держите запущенным
 ```
 
 В Figma: Plugins → Design Spec Export → номер задачи (`DEV-123`) и:
@@ -62,10 +62,10 @@ npx figma-spec-check receive    # приёмник на localhost:4545, держ
 Заполните `url` в `check.json`, запустите dev-сервер и:
 
 ```bash
-npx figma-spec-check check design-specs/DEV-123                        # все фреймы задачи
-npx figma-spec-check check design-specs/DEV-123/main --url /pricing    # один фрейм
-npx figma-spec-check check 'https://www.figma.com/design/AbC/...?node-id=12-345'
-npx figma-spec-check find  'https://www.figma.com/design/AbC/...?node-id=12-345'   # где лежит фрейм
+npx design-spec-export check design-specs/DEV-123                        # все фреймы задачи
+npx design-spec-export check design-specs/DEV-123/main --url /pricing    # один фрейм
+npx design-spec-export check 'https://www.figma.com/design/AbC/...?node-id=12-345'
+npx design-spec-export find  'https://www.figma.com/design/AbC/...?node-id=12-345'   # где лежит фрейм
 ```
 
 По ссылке ищется выгруженный фрейм с тем же `node-id` и `fileKey`; если ссылка ведёт на слой внутри фрейма,

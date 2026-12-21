@@ -37,7 +37,7 @@ export function findByLink(ctx, link) {
 }
 
 export const notExportedHint = (nodeId) =>
-    `Frame ${nodeId} is not exported yet. Run \`figma-spec-check receive\`, open the Design Spec Export plugin in Figma, ` +
+    `Frame ${nodeId} is not exported yet. Run \`design-spec-export receive\`, open the Design Spec Export plugin in Figma, ` +
     'paste the link and press "Export by link".';
 
 function resolveLink(ctx, link) {

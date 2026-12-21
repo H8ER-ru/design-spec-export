@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/H8ER-ru/figma-spec-check/main/packages/spec-schema/spec.schema.json",
-  "title": "figma-spec-check spec.json",
+  "$id": "https://raw.githubusercontent.com/H8ER-ru/design-spec-export/main/packages/spec-schema/spec.schema.json",
+  "title": "design-spec-export spec.json",
   "description": "A Figma frame serialized by the Design Spec Export plugin.",
   "type": "object",
   "required": ["meta", "root"],

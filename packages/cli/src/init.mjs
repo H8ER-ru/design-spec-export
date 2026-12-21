@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { c } from './util.mjs';
 
 const TEMPLATE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'templates', 'agent-rule.md');
-const MARKER = '<!-- figma-spec-check -->';
+const MARKER = '<!-- design-spec-export -->';
 const GITIGNORE_LINE = 'design-specs/**/.check/';
 
 function ensureLine(file, line) {
@@ -42,11 +42,11 @@ export function init(ctx, args) {
 
     const rule = fs.readFileSync(TEMPLATE, 'utf8');
     if (args.cursor) {
-        const file = path.join(ctx.cwd, '.cursor', 'rules', 'figma-spec-check.mdc');
+        const file = path.join(ctx.cwd, '.cursor', 'rules', 'design-spec-export.mdc');
         if (fs.existsSync(file) && !args.force) skip(`${ctx.rel(file)} exists (--force to overwrite)`);
         else {
             fs.mkdirSync(path.dirname(file), { recursive: true });
-            const front = '---\ndescription: Build UI from Figma frames exported to design-specs and verify with figma-spec-check\nalwaysApply: true\n---\n\n';
+            const front = '---\ndescription: Build UI from Figma frames exported to design-specs and verify with design-spec-export\nalwaysApply: true\n---\n\n';
             fs.writeFileSync(file, front + rule);
             done(ctx.rel(file));
         }
@@ -63,6 +63,6 @@ export function init(ctx, args) {
     if (!args.cursor && !args['agents-md'] && !args['claude-md']) {
         console.log(c.dim('Agent rule: add --cursor, --agents-md or --claude-md (Claude Code users: install the plugin instead).'));
     }
-    console.log('\nNext: npx playwright install chromium, then npx figma-spec-check receive');
+    console.log('\nNext: npx playwright install chromium, then npx design-spec-export receive');
     return 0;
 }

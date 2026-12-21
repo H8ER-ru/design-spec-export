@@ -8,7 +8,7 @@ import { init } from '../src/init.mjs';
 import { saveExport } from '../src/receive.mjs';
 import { resolveContext } from '../src/util.mjs';
 
-const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'figma-spec-check-'));
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'design-spec-export-'));
 const spec = (nodeId) => ({
     meta: { name: 'Main', nodeId, fileKey: 'KEY', page: 'P', exportedAt: '2026-01-01T00:00:00Z', scale: 2 },
     root: { id: nodeId, name: 'Main', type: 'FRAME', w: 375, h: 800, children: [{ id: '9:9', name: 'Inner', type: 'FRAME' }] },
@@ -50,7 +50,7 @@ test('init creates the specs folder and rules once', () => {
     }
     assert.ok(fs.existsSync(path.join(cwd, 'design-specs', '.gitkeep')));
     assert.equal(fs.readFileSync(path.join(cwd, '.gitignore'), 'utf8'), 'design-specs/**/.check/\n');
-    assert.ok(fs.existsSync(path.join(cwd, '.cursor', 'rules', 'figma-spec-check.mdc')));
+    assert.ok(fs.existsSync(path.join(cwd, '.cursor', 'rules', 'design-spec-export.mdc')));
     const agents = fs.readFileSync(path.join(cwd, 'AGENTS.md'), 'utf8');
-    assert.equal(agents.split('<!-- figma-spec-check -->').length, 2);
+    assert.equal(agents.split('<!-- design-spec-export -->').length, 2);
 });

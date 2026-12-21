@@ -31,4 +31,4 @@ jobs:
       - name: Validate marketplace and plugin
         run: |
           npx -y @anthropic-ai/claude-code plugin validate .
-          npx -y @anthropic-ai/claude-code plugin validate ./plugins/figma-spec
+          npx -y @anthropic-ai/claude-code plugin validate ./plugins/design-spec

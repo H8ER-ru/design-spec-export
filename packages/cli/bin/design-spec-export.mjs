@@ -6,13 +6,13 @@ import { init } from '../src/init.mjs';
 import { receive } from '../src/receive.mjs';
 import { c, parseArgs, resolveContext } from '../src/util.mjs';
 
-const HELP = `figma-spec-check: export Figma frames to spec.json and check your page against them
+const HELP = `design-spec-export (Design Spec Export for Figma): export Figma frames to spec.json and check your page against them
 
 Usage:
-  figma-spec-check receive                     local receiver for the Figma plugin (port 4545)
-  figma-spec-check check <target…> [options]   compare the page with exported frames
-  figma-spec-check find <figma link>           print the folder of an exported frame
-  figma-spec-check init [--cursor] [--agents-md] [--claude-md] [--force]
+  design-spec-export receive                     local receiver for the Figma plugin (port 4545)
+  design-spec-export check <target…> [options]   compare the page with exported frames
+  design-spec-export find <figma link>           print the folder of an exported frame
+  design-spec-export init [--cursor] [--agents-md] [--claude-md] [--force]
 
 <target>: a frame folder (design-specs/DEV-1/main), a task folder (all its frames) or a Figma link.
 

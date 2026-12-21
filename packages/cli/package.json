@@ -1,20 +1,20 @@
 {
-  "name": "figma-spec-check",
+  "name": "design-spec-export",
   "version": "0.1.0",
   "description": "Export Figma frames to spec.json without MCP or the REST API and check your page against the design with Playwright",
   "keywords": ["figma", "design", "visual-regression", "playwright", "ai-agents", "claude-code", "cursor", "pixel-perfect"],
   "license": "MIT",
   "author": "Nikita Veras",
-  "homepage": "https://github.com/H8ER-ru/figma-spec-check#readme",
+  "homepage": "https://github.com/H8ER-ru/design-spec-export#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/H8ER-ru/figma-spec-check.git",
+    "url": "git+https://github.com/H8ER-ru/design-spec-export.git",
     "directory": "packages/cli"
   },
-  "bugs": "https://github.com/H8ER-ru/figma-spec-check/issues",
+  "bugs": "https://github.com/H8ER-ru/design-spec-export/issues",
   "type": "module",
   "bin": {
-    "figma-spec-check": "bin/figma-spec-check.mjs"
+    "design-spec-export": "bin/design-spec-export.mjs"
   },
   "exports": {
     ".": "./src/index.mjs"

@@ -1,13 +1,14 @@
 {
-  "name": "figma-spec",
+  "name": "design-spec",
+  "displayName": "Design Spec Export for Figma",
   "version": "0.1.0",
   "description": "Build UI from Figma frames exported to spec.json (no MCP, no REST API) and verify the page against the design with Playwright",
   "author": {
     "name": "Nikita Veras",
     "url": "https://github.com/H8ER-ru"
   },
-  "homepage": "https://github.com/H8ER-ru/figma-spec-check",
-  "repository": "https://github.com/H8ER-ru/figma-spec-check",
+  "homepage": "https://github.com/H8ER-ru/design-spec-export",
+  "repository": "https://github.com/H8ER-ru/design-spec-export",
   "license": "MIT",
   "keywords": ["figma", "design", "frontend", "visual-regression", "playwright"]
 }

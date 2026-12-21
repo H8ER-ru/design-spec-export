@@ -163,7 +163,7 @@ async function launchBrowser(chromium, headed) {
 
 /** `check <targets…>`: returns the exit code (0 match, 1 differences) */
 export async function check(ctx, args) {
-    if (!args._.length) throw new Error('Usage: figma-spec-check check <design-specs/task[/frame] | Figma link> [--url /path]');
+    if (!args._.length) throw new Error('Usage: design-spec-export check <design-specs/task[/frame] | Figma link> [--url /path]');
     const dirs = args._.flatMap((t) => resolveTargets(ctx, t));
     if (!dirs.length) throw new Error('No spec.json found');
     const { chromium, devices } = await import('playwright');

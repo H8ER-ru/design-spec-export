@@ -1,6 +1,6 @@
 ---
 name: design-check
-description: Build or fix UI from a Figma frame exported to design-specs/ (spec.json with exact sizes, paddings, colors, text styles and tokens) and verify the page against the design with `npx figma-spec-check check` until it prints "Result: OK". Use when the user shares a figma.com link, asks to implement a screen or component "by the design / по макету", or asks to compare a page with Figma.
+description: Build or fix UI from a Figma frame exported to design-specs/ (spec.json with exact sizes, paddings, colors, text styles and tokens) and verify the page against the design with `npx design-spec-export check` until it prints "Result: OK". Use when the user shares a figma.com link, asks to implement a screen or component "by the design / по макету", or asks to compare a page with Figma.
 ---
 
 # Build UI from Figma and verify it
@@ -11,17 +11,17 @@ Frames come from the **Design Spec Export** Figma plugin and live in `design-spe
   (`padding` is `[top, right, bottom, left]`, `gap`); `fills[].token` and `style.colorToken` are Figma variable names;
   `style` is the dominant text style, `styles` lists all segments when a text mixes styles.
 - `reference@2x.png`: the frame picture.
-- `check.json`: how to compare (schema: https://raw.githubusercontent.com/H8ER-ru/figma-spec-check/main/packages/spec-schema/check.schema.json).
+- `check.json`: how to compare (schema: https://raw.githubusercontent.com/H8ER-ru/design-spec-export/main/packages/spec-schema/check.schema.json).
 
-The CLI is the npm package `figma-spec-check`; run it from the project root with `npx -y figma-spec-check …`.
+The CLI is the npm package `design-spec-export`; run it from the project root with `npx -y design-spec-export …`.
 
 ## 1. Find the frame
 
-- Given a Figma link: `npx -y figma-spec-check find '<link>'`. It prints the frame folder (exit 0) or says it is not exported (exit 1).
-- Not exported: start `npx -y figma-spec-check receive` **in the background**, then ask the user to open the
+- Given a Figma link: `npx -y design-spec-export find '<link>'`. It prints the frame folder (exit 0) or says it is not exported (exit 1).
+- Not exported: start `npx -y design-spec-export receive` **in the background**, then ask the user to open the
   Design Spec Export plugin in Figma, enter a task name, paste the link and press "Export by link".
   Run `find` again once they say it is done.
-- No `design-specs/` folder at all: suggest `/figma-spec:setup`.
+- No `design-specs/` folder at all: suggest `/design-spec:setup`.
 
 ## 2. Build
 
@@ -36,7 +36,7 @@ The CLI is the npm package `figma-spec-check`; run it from the project root with
    page. For a component without a page use Storybook: `"url": "http://localhost:6006/iframe.html?id=<story>&viewMode=story"`,
    `"selector": "#storybook-root"`.
 2. Make sure the dev server is running. The base URL is `--base-url` or `DESIGN_BASE_URL`, default `http://localhost:3000`.
-3. Run `npx -y figma-spec-check check design-specs/<task>` (or a frame folder, or the Figma link).
+3. Run `npx -y design-spec-export check design-specs/<task>` (or a frame folder, or the Figma link).
    If Chromium is missing, run `npx playwright install chromium` once.
 4. Read the report and `.check/compare.png` (design | page | difference), fix, repeat until `Result: OK`.
    Exit codes: 0 match, 1 differences, 2 error.

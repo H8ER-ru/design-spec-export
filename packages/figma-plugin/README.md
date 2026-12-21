@@ -1,7 +1,7 @@
 # Design Spec Export (Figma plugin)
 
 Serializes the selected frames (or a frame by link) to `spec.json` + `reference@2x.png` and sends them to
-`figma-spec-check receive` on `http://localhost:4545`. Without the receiver it downloads the files.
+`design-spec-export receive` on `http://localhost:4545`. Without the receiver it downloads the files.
 
 ```bash
 npm run build      # → dist/code.js

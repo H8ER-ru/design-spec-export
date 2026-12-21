@@ -1,6 +1,6 @@
 // Design Spec Export: serializes frames to spec.json + reference@2x.png through the Plugin API
-// (no REST API, no Dev Mode, no MCP limits). The local receiver is `figma-spec-check receive`.
-import type { Effect, Paint as SpecPaint, Spec, SpecNode, TextStyle } from '@figma-spec-check/schema';
+// (no REST API, no Dev Mode, no MCP limits). The local receiver is `design-spec-export receive`.
+import type { Effect, Paint as SpecPaint, Spec, SpecNode, TextStyle } from '@design-spec-export/schema';
 
 const SCALE = 2;
 const SKIP_CHILDREN = ['VECTOR', 'BOOLEAN_OPERATION', 'STAR', 'LINE', 'ELLIPSE', 'POLYGON'];

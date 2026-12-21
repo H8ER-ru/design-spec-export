@@ -1,4 +1,4 @@
-# figma-spec-check
+# Design Spec Export for Figma
 
 **Build UI from Figma without MCP, then prove it matches the design.**
 
@@ -15,7 +15,7 @@ check until it prints `Result: OK`.
 ```
 Figma ──(Design Spec Export plugin)──► design-specs/<task>/<frame>/spec.json + reference@2x.png + check.json
                                                               │
-your page on localhost ──(npx figma-spec-check check)─────────┴──► report + .check/compare.png
+your page on localhost ──(npx design-spec-export check)─────────┴──► report + .check/compare.png
 ```
 
 [Документация на русском](docs/ru/README.md)
@@ -30,17 +30,17 @@ your page on localhost ──(npx figma-spec-check check)───────�
 **Claude Code**
 
 ```
-/plugin marketplace add H8ER-ru/figma-spec-check
-/plugin install figma-spec@figma-spec-check
+/plugin marketplace add H8ER-ru/design-spec-export
+/plugin install design-spec@design-spec-export
 ```
 
-(On Claude Code 2.1.275 or later: `/plugin install figma-spec --marketplace H8ER-ru/figma-spec-check`.)
-Then run `/figma-spec:setup` in your project.
+(On Claude Code 2.1.275 or later: `/plugin install design-spec --marketplace H8ER-ru/design-spec-export`.)
+Then run `/design-spec:setup` in your project.
 
 **Cursor, Codex and other agents**
 
 ```bash
-npx figma-spec-check init --cursor      # or --agents-md, --claude-md
+npx design-spec-export init --cursor      # or --agents-md, --claude-md
 npx playwright install chromium
 ```
 
@@ -51,7 +51,7 @@ after building it.
 ### 2. Export a frame
 
 ```bash
-npx figma-spec-check receive    # keep it running; the plugin posts frames here (localhost:4545)
+npx design-spec-export receive    # keep it running; the plugin posts frames here (localhost:4545)
 ```
 
 In Figma: Plugins → Design Spec Export → enter a task name (`DEV-123`) → paste a frame link
@@ -68,10 +68,10 @@ Exporting the frame again updates `spec.json` and the picture and keeps your `ch
 Set `url` in `check.json`, start your dev server and run:
 
 ```bash
-npx figma-spec-check check design-specs/DEV-123                          # every frame of the task
-npx figma-spec-check check design-specs/DEV-123/main --url /pricing      # one frame, override url
-npx figma-spec-check check 'https://www.figma.com/design/AbC/...?node-id=12-345'
-npx figma-spec-check find  'https://www.figma.com/design/AbC/...?node-id=12-345'
+npx design-spec-export check design-specs/DEV-123                          # every frame of the task
+npx design-spec-export check design-specs/DEV-123/main --url /pricing      # one frame, override url
+npx design-spec-export check 'https://www.figma.com/design/AbC/...?node-id=12-345'
+npx design-spec-export find  'https://www.figma.com/design/AbC/...?node-id=12-345'
 ```
 
 ```
@@ -140,10 +140,10 @@ pixel diff grows. Check those places through `map`, add layers to `ignore` and r
 
 | Path | What |
 | --- | --- |
-| [`packages/cli`](packages/cli) | npm package `figma-spec-check`: `receive`, `check`, `find`, `init` |
+| [`packages/cli`](packages/cli) | npm package `design-spec-export`: `receive`, `check`, `find`, `init` |
 | [`packages/figma-plugin`](packages/figma-plugin) | Design Spec Export Figma plugin (TypeScript, built with esbuild) |
 | [`packages/spec-schema`](packages/spec-schema) | JSON Schemas and types for `spec.json` and `check.json` |
-| [`plugins/figma-spec`](plugins/figma-spec) | Claude Code plugin (skills `design-check`, `figma-export`, `setup`) |
+| [`plugins/design-spec`](plugins/design-spec) | Claude Code plugin (skills `design-check`, `figma-export`, `setup`) |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Makes this repository a Claude Code marketplace |
 | [`examples/demo`](examples/demo) | Demo page with an exported frame, used by the end-to-end test |
 
@@ -158,8 +158,8 @@ npm test             # CLI unit tests
 npm run e2e          # CLI against examples/demo
 ```
 
-Run the CLI from source: `node packages/cli/bin/figma-spec-check.mjs <command>`.
-Try the Claude Code plugin locally: `claude --plugin-dir ./plugins/figma-spec`.
+Run the CLI from source: `node packages/cli/bin/design-spec-export.mjs <command>`.
+Try the Claude Code plugin locally: `claude --plugin-dir ./plugins/design-spec`.
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License

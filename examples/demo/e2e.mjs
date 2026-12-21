@@ -11,8 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { chromium, devices } from 'playwright';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const bin = path.resolve(here, '../../packages/cli/bin/figma-spec-check.mjs');
-const work = fs.mkdtempSync(path.join(os.tmpdir(), 'figma-spec-check-e2e-'));
+const bin = path.resolve(here, '../../packages/cli/bin/design-spec-export.mjs');
+const work = fs.mkdtempSync(path.join(os.tmpdir(), 'design-spec-export-e2e-'));
 fs.cpSync(path.join(here, 'design-specs'), path.join(work, 'design-specs'), { recursive: true });
 const frameDir = path.join(work, 'design-specs', 'DEMO', 'card');
 

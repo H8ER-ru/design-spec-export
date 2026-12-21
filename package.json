@@ -1,14 +1,14 @@
 {
-  "name": "figma-spec-check-monorepo",
+  "name": "design-spec-export-monorepo",
   "private": true,
   "license": "MIT",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @figma-spec-check/figma-plugin",
-    "typecheck": "npm run typecheck -w @figma-spec-check/figma-plugin",
-    "test": "npm test -w figma-spec-check",
+    "build": "npm run build -w @design-spec-export/figma-plugin",
+    "typecheck": "npm run typecheck -w @design-spec-export/figma-plugin",
+    "test": "npm test -w design-spec-export",
     "e2e": "node examples/demo/e2e.mjs"
   }
 }
